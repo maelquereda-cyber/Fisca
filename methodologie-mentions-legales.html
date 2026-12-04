@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Méthodologie de Calcul LFSS 2026 &amp; Mentions Légales — Arbitrage Fiscal 2026</title>
+  <meta name="description" content="Détail complet des formules mathématiques et fiscales utilisées par le simulateur Arbitrage Fiscal 2026 (capitalisation mensuelle, PFU 31,4 %, PEA 150 000 €, Assurance-Vie 17,2 %, PER, case 2OP) et mentions légales." />
+  <link rel="canonical" href="https://arbitrage-fiscal-2026.fr/methodologie-mentions-legales.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Arbitrage Fiscal 2026 — Accueil">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect width="24" height="24" rx="6" fill="#0F172A" />
+            <path d="M6.5 16.5L10.5 11.5L13.5 14L17.5 8.5" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="17.5" cy="8.5" r="1.5" fill="#34D399" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Arbitrage Fiscal 2026</span>
+          <span class="brand-badge">LFSS 2026</span>
+        </div>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigation du site">
+        <a href="index.html" class="site-nav-link">Simulateur</a>
+        <a href="flat-tax-bareme-2026.html" class="site-nav-link">Flat Tax vs Barème</a>
+        <a href="pea-vs-assurance-vie-2026.html" class="site-nav-link">PEA vs Assurance-Vie</a>
+        <a href="per-economie-impot-2026.html" class="site-nav-link">PER &amp; TMI</a>
+        <a href="methodologie-mentions-legales.html" class="site-nav-link active" aria-current="page">Méthodologie</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="index.html?capital=20000&amp;monthly=500&amp;horizon=15&amp;return=7&amp;fees=0.6&amp;scenario=Simulation+standard+LFSS+2026" class="btn btn-primary btn-sm">Lancer le simulateur</a>
+        <button type="button" class="mobile-nav-toggle" id="btn-mobile-nav" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <article class="article-shell">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="index.html">Simulateur</a>
+        <span>/</span>
+        <span>Méthodologie &amp; Mentions légales</span>
+      </nav>
+
+      <header class="article-hero">
+        <span class="article-kicker">Transparence · Moteur de calcul</span>
+        <h1>Méthodologie de calcul LFSS 2026 &amp; Mentions légales</h1>
+        <p class="article-lead">
+          Toutes les simulations d'<strong>Arbitrage Fiscal 2026</strong> sont exécutées localement dans votre navigateur selon des équations transparentes et vérifiables, à jour de la Loi de Financement de la Sécurité Sociale (LFSS) 2026.
+        </p>
+        <div class="article-cta-row">
+          <a href="index.html?capital=20000&amp;monthly=500&amp;horizon=15&amp;return=7&amp;fees=0.6&amp;scenario=Simulation+standard+LFSS+2026" class="btn btn-primary">
+            Revenir au simulateur →
+          </a>
+        </div>
+      </header>
+
+      <section class="article-section">
+        <h2>1. Capitalisation mensuelle et impact composé des frais de gestion</h2>
+        <p>
+          Le simulateur applique une capitalisation actuarielle mensuelle constante. Les versements mensuels sont comptabilisés en début de mois. Pour les enveloppes comportant des frais de gestion annuels sur unités de compte (Assurance-Vie et PER), les frais sont prélevés mensuellement sur l'encours total :
+        </p>
+        <div class="formula-card">
+Facteur mensuel brut = (1 + rendement_annuel_brut)^(1/12)<br/>
+Facteur frais mensuel = (1 - frais_gestion_annuels)^(1/12)<br/>
+Encours(m) = (Encours(m-1) + Versement_mensuel) × Facteur_brut × Facteur_frais<br/>
+Impact cumulé des frais = Encours_sans_frais(N) - Encours_avec_frais(N)
+        </div>
+        <p>
+          L'indicateur <strong>« Impact cumulé des frais »</strong> mesure ainsi non seulement les frais directement prélevés, mais également le manque à gagner généré par les intérêts composés perdus.
+        </p>
+      </section>
+
+      <section class="article-section">
+        <h2>2. Règles fiscales françaises 2026 intégrées</h2>
+
+        <h3>Compte-Titres Ordinaire (CTO) &amp; Crypto-actifs</h3>
+        <div class="formula-card">
+PFU 2026 (Flat Tax) = Gains × 31,4 %  (12,8 % IR + 18,6 % PS)<br/>
+Barème 2OP — Dividendes = Dividendes × [ (1 - 0,40 - 0,068) × TMI + 0,186 ]<br/>
+Barème 2OP — Plus-values CTO = Gains × [ (1 - 0,068) × TMI + 0,186 ]<br/>
+Barème 3CN — Plus-values Crypto = Gains × [ TMI + 0,186 ]
+        </div>
+
+        <h3>Plan d'Épargne en Actions (PEA)</h3>
+        <ul class="article-list">
+          <li><strong>Retrait avant 5 ans :</strong> PFU global de <strong>31,4 %</strong> sur les plus-values.</li>
+          <li><strong>Retrait après 5 ans :</strong> exonération totale d'IR (0 %) + <strong>18,6 %</strong> de prélèvements sociaux uniquement sur les gains.</li>
+          <li><strong>Plafond de 150 000 € :</strong> dès que le cumul des versements atteint 150 000 €, tout euro supplémentaire est automatiquement routé dans un compartiment CTO afin de maintenir une comparaison rigoureuse à effort d'épargne total identique.</li>
+        </ul>
+
+        <h3>Assurance-Vie (versements post-27/09/2017)</h3>
+        <ul class="article-list">
+          <li><strong>Prélèvements sociaux :</strong> maintenus à <strong>17,2 %</strong> sur 100 % des gains (y compris sur la part exonérée d'IR par abattement).</li>
+          <li><strong>Rachat avant 8 ans :</strong> 12,8 % d'IR + 17,2 % de PS = <strong>30,0 %</strong>.</li>
+          <li><strong>Rachat après 8 ans (art. 125-0 A du CGI) :</strong> abattement annuel sur les gains de <strong>4 600 €</strong> (célibataire) ou <strong>9 200 €</strong> (couple), imputé en priorité sur la fraction soumise à 7,5 % (prorata jusqu'à 150 000 € de primes versées, soit 24,7 % avec PS), puis 12,8 % au-delà (30,0 % avec PS).</li>
+        </ul>
+
+        <h3>Plan Épargne Retraite (PER)</h3>
+        <div class="formula-card">
+Mode réinvesti (effort net identique V) : Capital versé PER = V / (1 - TMI_actuelle)<br/>
+Mode non réinvesti : Capital versé PER = V (+ économie IR V × TMI_actuelle en trésorerie à 0 %)<br/>
+Impôt sortie capital = (Versements_PER × TMI_retraite) + (Plus_values_PER × 31,4 %)
+        </div>
+      </section>
+
+      <section class="article-section">
+        <h2>3. Limites des hypothèses &amp; Mentions légales</h2>
+        <ul class="article-list">
+          <li><strong>Avertissement légal :</strong> Arbitrage Fiscal 2026 est un outil indépendant de simulation indicative et d'information pédagogique à jour des dispositions fiscales de la LFSS 2026. Les résultats affichés ne constituent ni un conseil en investissement financier (CIF), ni un conseil fiscal, juridique ou patrimonial personnalisé.</li>
+          <li><strong>Hypothèses simplificatrices :</strong> les simulations supposent un rendement annuel constant, une fiscalité stable sur toute la durée de détention et un rachat total en fin de période (sauf stratégie de fractionnement mentionnée dans le rapport). Elles n'intègrent pas la Contribution Exceptionnelle sur les Hauts Revenus (CEHR), la CDHR, l'IFI, les frais d'entrée/arbitrage éventuels ni les plafonds individuels de déduction PER (10 % des revenus professionnels / PASS).</li>
+          <li><strong>Confidentialité &amp; Données personnelles :</strong> l'ensemble des calculs et la génération du rapport PDF s'effectuent <strong>100 % côté navigateur</strong>. Aucune donnée financière saisie dans le simulateur n'est envoyée sur un serveur. Si vous renseignez votre adresse e-mail pour recevoir l'accès bêta gratuit, celle-ci est utilisée uniquement pour vous informer des évolutions du service et peut être supprimée à tout moment sur simple demande.</li>
+        </ul>
+      </section>
+
+      <div class="cta-box">
+        <div>
+          <h2>Prêt à lancer votre propre simulation 2026 ?</h2>
+          <p>Comparez PEA, Assurance-Vie, PER et CTO en temps réel et générez votre rapport PDF personnalisé.</p>
+        </div>
+        <div class="cta-box-actions">
+          <a href="index.html?capital=20000&amp;monthly=500&amp;horizon=15&amp;return=7&amp;fees=0.6&amp;scenario=Simulation+standard+LFSS+2026" class="btn btn-white">
+            Ouvrir le simulateur →
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>Arbitrage Fiscal 2026</strong> — Outil indépendant de simulation patrimoniale à jour de la LFSS 2026.
+        </div>
+        <nav class="footer-links" aria-label="Pages du site">
+          <a href="index.html">Simulateur</a>
+          <a href="flat-tax-bareme-2026.html">Flat Tax 31,4 % vs Barème</a>
+          <a href="pea-vs-assurance-vie-2026.html">PEA vs Assurance-Vie</a>
+          <a href="per-economie-impot-2026.html">PER : économie &amp; pièges</a>
+          <a href="methodologie-mentions-legales.html">Méthodologie &amp; Mentions légales</a>
+        </nav>
+      </div>
+      <p class="legal-notice">
+        <strong>Mention légale :</strong> Contenu informatif et simulation indicative à jour des taux de la <strong>LFSS 2026</strong> (prélèvements sociaux à 18,6 % sur CTO, PEA, PER et crypto portant le PFU à 31,4 % ; maintien à 17,2 % sur l'Assurance-Vie). Ne constitue pas un conseil fiscal ou financier personnalisé.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>

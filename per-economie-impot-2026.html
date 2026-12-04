@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PER en 2026 : Calcul de l'Économie d'Impôt et Pièges à la Sortie (TMI)</title>
+  <meta name="description" content="Quelle est la rentabilité réelle d'un Plan Épargne Retraite (PER) en 2026 avec le PFU à 31,4 % ? Comparez l'économie d'impôt à l'entrée, le réinvestissement et la fiscalité à la sortie selon votre TMI." />
+  <link rel="canonical" href="https://arbitrage-fiscal-2026.fr/per-economie-impot-2026.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Arbitrage Fiscal 2026 — Accueil">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect width="24" height="24" rx="6" fill="#0F172A" />
+            <path d="M6.5 16.5L10.5 11.5L13.5 14L17.5 8.5" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="17.5" cy="8.5" r="1.5" fill="#34D399" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Arbitrage Fiscal 2026</span>
+          <span class="brand-badge">LFSS 2026</span>
+        </div>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigation du site">
+        <a href="index.html" class="site-nav-link">Simulateur</a>
+        <a href="flat-tax-bareme-2026.html" class="site-nav-link">Flat Tax vs Barème</a>
+        <a href="pea-vs-assurance-vie-2026.html" class="site-nav-link">PEA vs Assurance-Vie</a>
+        <a href="per-economie-impot-2026.html" class="site-nav-link active" aria-current="page">PER &amp; TMI</a>
+        <a href="methodologie-mentions-legales.html" class="site-nav-link">Méthodologie</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="index.html?capital=15000&amp;monthly=400&amp;horizon=20&amp;return=7&amp;tmiNow=0.41&amp;tmiRetire=0.30&amp;perReinvest=1&amp;fees=0.6&amp;scenario=PER+TMI+41+%25+%E2%86%92+30+%25+%28r%C3%A9investi%29" class="btn btn-primary btn-sm">Lancer le simulateur</a>
+        <button type="button" class="mobile-nav-toggle" id="btn-mobile-nav" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <article class="article-shell">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="index.html">Simulateur</a>
+        <span>/</span>
+        <span>PER : économie d'impôt &amp; pièges à la sortie</span>
+      </nav>
+
+      <header class="article-hero">
+        <span class="article-kicker">Épargne Retraite · LFSS 2026</span>
+        <h1>PER en 2026 : calcul de l'économie d'impôt et pièges à la sortie en capital</h1>
+        <p class="article-lead">
+          Le Plan Épargne Retraite (PER) offre une déduction fiscale immédiate très attractive pour les TMI de <strong>30 %, 41 % ou 45 %</strong>. Mais cette réduction n'est qu'un <strong>report d'imposition</strong> : à la sortie en capital, vos versements sont réintégrés à votre barème d'IR et vos gains subissent le <strong>PFU 2026 à 31,4 %</strong>. Voici comment savoir s'il bat vraiment le PEA.
+        </p>
+        <div class="article-cta-row">
+          <a href="index.html?capital=15000&amp;monthly=400&amp;horizon=20&amp;return=7&amp;tmiNow=0.41&amp;tmiRetire=0.30&amp;perReinvest=1&amp;fees=0.6&amp;scenario=PER+TMI+41+%25+%E2%86%92+30+%25+%28r%C3%A9investi%29" class="btn btn-primary">
+            Simuler TMI 41 % → 30 % (réinvesti) →
+          </a>
+          <a href="index.html?capital=15000&amp;monthly=400&amp;horizon=20&amp;return=7&amp;tmiNow=0.30&amp;tmiRetire=0.11&amp;perReinvest=1&amp;fees=0.6&amp;scenario=PER+TMI+30+%25+%E2%86%92+11+%25+%28r%C3%A9investi%29" class="btn btn-outline">
+            Simuler TMI 30 % → 11 %
+          </a>
+        </div>
+      </header>
+
+      <div class="stat-callout-grid">
+        <div class="stat-callout">
+          <span>Économie à l'entrée</span>
+          <strong>11 % à 45 %</strong>
+          <small>Proportionnelle à votre TMI actuelle (dans la limite du plafond PER)</small>
+        </div>
+        <div class="stat-callout">
+          <span>Impôt sortie versements</span>
+          <strong>TMI retraite</strong>
+          <small>Barème progressif de l'IR sur 100 % des versements déduits</small>
+        </div>
+        <div class="stat-callout">
+          <span>Impôt sortie plus-values</span>
+          <strong>31,4 % PFU</strong>
+          <small>12,8 % IR + 18,6 % PS en 2026 (LFSS 2026)</small>
+        </div>
+      </div>
+
+      <section class="article-section">
+        <h2>1. Rentabilité réelle sur 20 ans selon l'écart de TMI (actif vs retraité)</h2>
+        <p>
+          Considérons un effort d'épargne net identique de <strong>15 000 € initiaux + 400 €/mois pendant 20 ans</strong> (soit <strong>111 000 € d'effort réel</strong>), placé à <strong>7,0 % brut/an</strong> avec <strong>0,60 % de frais UC</strong> sur PER et Assurance-Vie. À titre de repère, sur la même période, le <strong>PEA</strong> rapporte <strong>234 083 € nets</strong> et l'<strong>Assurance-Vie</strong> <strong>209 418 € nets</strong>.
+        </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Scénario TMI (Actif → Retraite)</th>
+                <th>Économie d'IR</th>
+                <th class="num">Gain IR entrée</th>
+                <th class="num">Impôts sortie</th>
+                <th class="num">Capital net PER</th>
+                <th>Duel vs PEA (234 083 €)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight">
+                <td><strong>41 % → 30 %</strong></td>
+                <td>Réinvestie</td>
+                <td class="num" style="color:#047857;">+77 136 €</td>
+                <td class="num">125 756 €</td>
+                <td class="num"><strong>283 130 €</strong></td>
+                <td><span class="badge badge-winner">PER +49 047 €</span></td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>30 % → 11 %</strong></td>
+                <td>Réinvestie</td>
+                <td class="num" style="color:#047857;">+47 571 €</td>
+                <td class="num">75 866 €</td>
+                <td class="num"><strong>268 766 €</strong></td>
+                <td><span class="badge badge-winner">PER +34 683 €</span></td>
+              </tr>
+              <tr>
+                <td><strong>30 % → 30 %</strong></td>
+                <td>Réinvestie</td>
+                <td class="num" style="color:#047857;">+47 571 €</td>
+                <td class="num">105 995 €</td>
+                <td class="num"><strong>238 638 €</strong></td>
+                <td><span class="badge badge-winner">PER +4 555 €</span></td>
+              </tr>
+              <tr>
+                <td><strong>30 % → 30 %</strong></td>
+                <td>Non réinvestie</td>
+                <td class="num">+33 300 €</td>
+                <td class="num">74 196 €</td>
+                <td class="num"><strong>200 346 €</strong></td>
+                <td><span class="badge badge-warn">PEA +33 737 €</span></td>
+              </tr>
+              <tr>
+                <td><strong>11 % → 30 %</strong></td>
+                <td>Réinvestie</td>
+                <td class="num">+13 719 €</td>
+                <td class="num">83 367 €</td>
+                <td class="num"><strong>187 693 €</strong></td>
+                <td><span class="badge badge-warn">PEA +46 390 €</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="article-section">
+        <h2>2. Les 3 pièges majeurs à éviter à la sortie du PER</h2>
+        <ul class="article-list">
+          <li><strong>Piège n° 1 — Ne pas réinvestir l'économie d'impôt :</strong> comme le montre le tableau ci-dessus, à TMI constante (30 % → 30 %), consommer l'économie d'IR fait chuter votre bilan net de <strong>38 292 €</strong> (200 346 € au lieu de 238 638 €). Sans réinvestissement, le PER perd très largement face au PEA.</li>
+          <li><strong>Piège n° 2 — L'effet de saut de tranche en cas de sortie en capital en une seule fois :</strong> sortir 150 000 € de versements déduits sur une seule année fiscale peut vous propulser temporairement dans la tranche à 41 % ou 45 %. Pour l'éviter, privilégiez les <strong>sorties en capital fractionnées</strong> sur plusieurs années fiscales à la retraite.</li>
+          <li><strong>Piège n° 3 — Les frais de gestion élevés + le blocage des fonds :</strong> un PER chargé à 1 % de frais de gestion annuels + frais sur versement peut effacer l'avantage fiscal. Enfin, les fonds restent bloqués jusqu'à la retraite (sauf achat de la résidence principale ou accidents de la vie).</li>
+        </ul>
+      </section>
+
+      <div class="cta-box">
+        <div>
+          <h2>Vérifiez si le PER bat le PEA pour votre écart de TMI</h2>
+          <p>Activez ou désactivez le réinvestissement de l'économie d'impôt en un clic pour visualiser immédiatement la différence.</p>
+        </div>
+        <div class="cta-box-actions">
+          <a href="index.html?capital=15000&amp;monthly=400&amp;horizon=20&amp;return=7&amp;tmiNow=0.30&amp;tmiRetire=0.30&amp;perReinvest=0&amp;fees=0.6&amp;scenario=PER+30+%25+%E2%86%92+30+%25+sans+r%C3%A9investissement" class="btn btn-white">
+            Tester sans réinvestissement →
+          </a>
+          <a href="index.html?capital=15000&amp;monthly=400&amp;horizon=20&amp;return=7&amp;tmiNow=0.41&amp;tmiRetire=0.30&amp;perReinvest=1&amp;fees=0.6&amp;scenario=PER+41+%25+%E2%86%92+30+%25+r%C3%A9investi" class="btn btn-ghost-light">
+            Tester TMI 41 % → 30 %
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>Arbitrage Fiscal 2026</strong> — Outil indépendant de simulation patrimoniale à jour de la LFSS 2026.
+        </div>
+        <nav class="footer-links" aria-label="Pages du site">
+          <a href="index.html">Simulateur</a>
+          <a href="flat-tax-bareme-2026.html">Flat Tax 31,4 % vs Barème</a>
+          <a href="pea-vs-assurance-vie-2026.html">PEA vs Assurance-Vie</a>
+          <a href="per-economie-impot-2026.html">PER : économie &amp; pièges</a>
+          <a href="methodologie-mentions-legales.html">Méthodologie &amp; Mentions légales</a>
+        </nav>
+      </div>
+      <p class="legal-notice">
+        <strong>Mention légale :</strong> Contenu informatif et simulation indicative à jour des taux de la <strong>LFSS 2026</strong> (prélèvements sociaux à 18,6 % sur CTO, PEA, PER et crypto portant le PFU à 31,4 % ; maintien à 17,2 % sur l'Assurance-Vie). Ne constitue pas un conseil fiscal ou financier personnalisé.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>

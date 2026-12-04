@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arbitrage Fiscal 2026 — Simulateur PEA, Assurance-Vie, CTO &amp; PER</title>
+  <meta name="description" content="Simulez et comparez votre capital net réel après impôts en 2026 (PEA, Assurance-Vie, CTO, PER) et arbitrez entre PFU 31,4 % et barème progressif (case 2OP). À jour de la LFSS 2026." />
+  <link rel="canonical" href="https://arbitrage-fiscal-2026.fr/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- En-tête commun à toutes les pages -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Arbitrage Fiscal 2026 — Accueil">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect width="24" height="24" rx="6" fill="#0F172A" />
+            <path d="M6.5 16.5L10.5 11.5L13.5 14L17.5 8.5" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="17.5" cy="8.5" r="1.5" fill="#34D399" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Arbitrage Fiscal 2026</span>
+          <span class="brand-badge">LFSS 2026</span>
+        </div>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigation du site">
+        <a href="index.html" class="site-nav-link active" aria-current="page">Simulateur</a>
+        <a href="flat-tax-bareme-2026.html" class="site-nav-link">Flat Tax vs Barème</a>
+        <a href="pea-vs-assurance-vie-2026.html" class="site-nav-link">PEA vs Assurance-Vie</a>
+        <a href="per-economie-impot-2026.html" class="site-nav-link">PER &amp; TMI</a>
+        <a href="methodologie-mentions-legales.html" class="site-nav-link">Méthodologie</a>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" class="btn btn-primary btn-sm open-export-modal">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <polyline points="9 15 12 18 15 15"></polyline>
+          </svg>
+          <span>Rapport PDF</span>
+        </button>
+
+        <button type="button" class="mobile-nav-toggle" id="btn-mobile-nav" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="container main-content">
+    <!-- Bandeau scénario pré-rempli (affiché si paramètres URL fournis depuis un guide) -->
+    <div class="prefill-banner" id="prefill-banner" hidden>
+      <div class="prefill-banner-text">
+        <span class="status-dot"></span>
+        <span id="prefill-banner-msg">Scénario pré-rempli chargé depuis le guide. Vous pouvez ajuster librement chaque paramètre ci-dessous.</span>
+      </div>
+      <button type="button" class="btn-link" id="btn-dismiss-prefill" aria-label="Fermer ce bandeau">Fermer</button>
+    </div>
+
+    <!-- Barre d'onglets du simulateur -->
+    <div class="sim-mode-bar">
+      <div class="nav-tabs" role="tablist" aria-label="Outils de simulation">
+        <button type="button" class="nav-tab active" role="tab" aria-selected="true" data-tab="comparator" id="btn-tab-comparator">
+          Comparateur d'enveloppes (PEA · AV · PER · CTO)
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="arbitrage" id="btn-tab-arbitrage">
+          Arbitrage 2026 : Flat Tax 31,4 % vs Barème (2OP)
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== ONGLET 1 : COMPARATEUR D'ENVELOPPES ==================== -->
+    <section id="tab-comparator" class="tab-panel active" role="tabpanel" aria-labelledby="btn-tab-comparator">
+      <div class="page-intro">
+        <div>
+          <h1>Comparez votre capital net réel après impôts et frais</h1>
+          <p class="subtitle">
+            Simulation instantanée à jour des taux 2026 : PFU à <strong>31,4 %</strong> (PS 18,6 %) sur CTO, PEA et PER, et prélèvements sociaux maintenus à <strong>17,2 %</strong> sur l'Assurance-Vie.
+          </p>
+        </div>
+      </div>
+
+      <div class="comparator-layout">
+        <!-- Colonne de gauche : Paramètres -->
+        <aside class="params-panel card" aria-label="Paramètres de simulation">
+          <div class="panel-header">
+            <h2>Vos paramètres</h2>
+            <button type="button" id="btn-reset-params" class="btn-link" title="Réinitialiser les paramètres par défaut">Réinitialiser</button>
+          </div>
+
+          <!-- Capital initial -->
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="input-capital">Capital initial</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-capital" min="0" max="5000000" step="1000" value="20000" />
+                <span class="unit">€</span>
+              </div>
+            </div>
+            <input type="range" id="range-capital" min="0" max="200000" step="1000" value="20000" aria-label="Curseur capital initial" />
+          </div>
+
+          <!-- Versement mensuel -->
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="input-monthly">Versement mensuel</label>
+              <div class="input-unit-wrap">
+                <input type="number" id="input-monthly" min="0" max="50000" step="50" value="500" />
+                <span class="unit">€/mois</span>
+              </div>
+            </div>
+            <input type="range" id="range-monthly" min="0" max="3000" step="50" value="500" aria-label="Curseur versement mensuel" />
+          </div>
+
+          <!-- Horizon de placement -->
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="range-horizon">Horizon de placement</label>
+              <span class="value-pill" id="val-horizon">15 ans</span>
+            </div>
+            <input type="range" id="range-horizon" min="1" max="30" step="1" value="15" />
+            <div class="range-ticks">
+              <span>1 an</span>
+              <span>5 ans (PEA)</span>
+              <span>8 ans (AV)</span>
+              <span>30 ans</span>
+            </div>
+          </div>
+
+          <!-- Rendement annuel brut -->
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="range-return">Rendement annuel brut estimé</label>
+              <span class="value-pill" id="val-return">7,0 %</span>
+            </div>
+            <input type="range" id="range-return" min="0" max="15" step="0.5" value="7" />
+            <div class="range-ticks">
+              <span>0 %</span>
+              <span>4 %</span>
+              <span>7 %</span>
+              <span>10 %</span>
+              <span>15 %</span>
+            </div>
+          </div>
+
+          <hr class="field-divider" />
+
+          <!-- Situation familiale -->
+          <div class="field-group">
+            <label class="block-label">Situation familiale <span class="label-hint">(abattement AV après 8 ans)</span></label>
+            <div class="segmented-control" id="ctrl-situation">
+              <button type="button" class="seg-btn active" data-value="celibataire">Célibataire (4 600 €)</button>
+              <button type="button" class="seg-btn" data-value="couple">Couple (9 200 €)</button>
+            </div>
+          </div>
+
+          <!-- TMI actuelle -->
+          <div class="field-group">
+            <label class="block-label">TMI actuelle <span class="label-hint">(économie PER / barème CTO)</span></label>
+            <div class="pill-selector" id="ctrl-tmi-now">
+              <button type="button" class="pill-btn" data-value="0">0 %</button>
+              <button type="button" class="pill-btn" data-value="0.11">11 %</button>
+              <button type="button" class="pill-btn active" data-value="0.30">30 %</button>
+              <button type="button" class="pill-btn" data-value="0.41">41 %</button>
+              <button type="button" class="pill-btn" data-value="0.45">45 %</button>
+            </div>
+          </div>
+
+          <!-- TMI estimée à la retraite -->
+          <div class="field-group">
+            <label class="block-label">TMI estimée à la retraite <span class="label-hint">(sortie PER)</span></label>
+            <div class="pill-selector" id="ctrl-tmi-retire">
+              <button type="button" class="pill-btn" data-value="0">0 %</button>
+              <button type="button" class="pill-btn active" data-value="0.11">11 %</button>
+              <button type="button" class="pill-btn" data-value="0.30">30 %</button>
+              <button type="button" class="pill-btn" data-value="0.41">41 %</button>
+              <button type="button" class="pill-btn" data-value="0.45">45 %</button>
+            </div>
+          </div>
+
+          <hr class="field-divider" />
+
+          <!-- Frais de gestion annuels UC -->
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="range-fees">Frais de gestion annuels (UC)</label>
+              <span class="value-pill" id="val-fees">0,60 %</span>
+            </div>
+            <input type="range" id="range-fees" min="0" max="2" step="0.05" value="0.6" />
+            <div class="preset-chips" id="ctrl-fee-presets">
+              <button type="button" class="chip-btn" data-value="0.5">0,5 % En ligne</button>
+              <button type="button" class="chip-btn active" data-value="0.6">0,6 %</button>
+              <button type="button" class="chip-btn" data-value="0.8">0,8 %</button>
+              <button type="button" class="chip-btn" data-value="1.0">1,0 % Banque</button>
+            </div>
+            <p class="field-help">Appliqués aux contrats Assurance-Vie et PER (0 % sur PEA / CTO en ligne).</p>
+          </div>
+
+          <!-- Options PER & CTO -->
+          <div class="field-group options-box">
+            <label class="toggle-row" for="toggle-per-reinvest">
+              <span>
+                <strong>PER : réinvestir l'économie d'IR</strong>
+                <small>À effort d'épargne net identique</small>
+              </span>
+              <input type="checkbox" id="toggle-per-reinvest" checked />
+              <span class="toggle-switch" aria-hidden="true"></span>
+            </label>
+
+            <div class="sub-option-row">
+              <span class="sub-option-label">Imposition CTO</span>
+              <div class="segmented-control compact" id="ctrl-cto-mode">
+                <button type="button" class="seg-btn active" data-value="pfu">PFU 31,4 %</button>
+                <button type="button" class="seg-btn" data-value="bareme">Barème 2OP</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Zone principale : Résultats en temps réel -->
+        <div class="results-column">
+          <!-- Bandeau gagnant + CTA Freemium -->
+          <div class="winner-banner card" id="winner-banner">
+            <div class="winner-banner-main">
+              <div class="winner-eyebrow">
+                <span class="status-dot"></span>
+                <span>Enveloppe optimale sur <strong id="summary-horizon">15 ans</strong> · Total versé : <strong id="summary-invested">110 000 €</strong></span>
+              </div>
+              <div class="winner-headline" id="winner-headline">
+                Le <strong>PEA</strong> est gagnant avec <strong>182 400 €</strong> nets encaissés
+              </div>
+              <p class="winner-subtext" id="winner-subtext">
+                Soit +12 450 € de capital net supplémentaire par rapport au Compte-Titres Ordinaire.
+              </p>
+            </div>
+            <div class="winner-banner-cta">
+              <button type="button" class="btn btn-primary open-export-modal">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <span>Exporter mon rapport d'optimisation PDF &amp; tableau annuel détaillé (9 €)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Cartes comparatives des 4 enveloppes -->
+          <div class="cards-grid" id="envelope-cards" aria-live="polite">
+            <!-- Injecté dynamiquement par app.js -->
+          </div>
+
+          <!-- Graphique 1 : Courbe d'évolution année par année -->
+          <div class="card chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3>Évolution du capital net d'impôt année par année</h3>
+                <p class="chart-subtitle">Montant réellement encaissé en cas de retrait total à la fin de chaque année.</p>
+              </div>
+              <div class="chart-legend" id="evolution-legend">
+                <button type="button" class="legend-item active" data-series="pea"><span class="legend-dot" style="background:#059669"></span>PEA</button>
+                <button type="button" class="legend-item active" data-series="av"><span class="legend-dot" style="background:#2563EB"></span>Assurance-Vie</button>
+                <button type="button" class="legend-item active" data-series="per"><span class="legend-dot" style="background:#6366F1"></span>PER</button>
+                <button type="button" class="legend-item active" data-series="cto"><span class="legend-dot" style="background:#D97706"></span>CTO</button>
+                <button type="button" class="legend-item active" data-series="invested"><span class="legend-dot dashed" style="background:#94A3B8"></span>Versé</button>
+              </div>
+            </div>
+            <div class="chart-container" id="chart-evolution"></div>
+          </div>
+
+          <!-- Graphique 2 : Histogramme Gains nets vs Impôts vs Frais -->
+          <div class="card chart-card">
+            <div class="chart-card-header">
+              <div>
+                <h3>Comparatif final : Gains nets vs Impôts vs Frais</h3>
+                <p class="chart-subtitle">Impact direct de la fiscalité 2026 et des frais de gestion composés sur votre performance.</p>
+              </div>
+              <div class="chart-legend static">
+                <span class="legend-tag"><span class="legend-dot" style="background:#10B981"></span>Gains nets</span>
+                <span class="legend-tag"><span class="legend-dot" style="background:#EF4444"></span>Impôts nets</span>
+                <span class="legend-tag"><span class="legend-dot" style="background:#F59E0B"></span>Impact frais</span>
+              </div>
+            </div>
+            <div class="chart-container" id="chart-breakdown"></div>
+          </div>
+
+          <!-- Aperçu du tableau annuel détaillé + appel Freemium -->
+          <div class="card table-teaser-card">
+            <div class="chart-card-header">
+              <div>
+                <h3>Aperçu du tableau d'évolution annuel</h3>
+                <p class="chart-subtitle">Comparez les années clés ou exportez le rapport complet PDF sur 3 pages.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm open-export-modal">Voir l'aperçu PDF</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="teaser-table">
+                <thead>
+                  <tr>
+                    <th>Année</th>
+                    <th class="num">Total versé</th>
+                    <th class="num">PEA (net)</th>
+                    <th class="num">Assurance-Vie (net)</th>
+                    <th class="num">PER (net)</th>
+                    <th class="num">CTO (net)</th>
+                  </tr>
+                </thead>
+                <tbody id="teaser-table-body">
+                  <!-- Injecté dynamiquement -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Maillage interne vers les 4 guides 2026 -->
+          <section class="guides-strip card" aria-label="Guides fiscaux 2026">
+            <div class="guides-strip-head">
+              <h3>Approfondir les règles fiscales 2026</h3>
+              <p class="chart-subtitle">Guides pratiques chiffrés à jour de la LFSS 2026.</p>
+            </div>
+            <div class="guides-mini-grid">
+              <a href="flat-tax-bareme-2026.html" class="guide-mini-card">
+                <span class="guide-tag">Déclaration 2042</span>
+                <strong>Flat Tax 31,4 % vs Barème (2OP)</strong>
+                <span>Quand cocher la case 2OP avec la CSG à 18,6 % ?</span>
+              </a>
+              <a href="pea-vs-assurance-vie-2026.html" class="guide-mini-card">
+                <span class="guide-tag">Duel 2026</span>
+                <strong>PEA vs Assurance-Vie</strong>
+                <span>PS 18,6 % vs 17,2 % et poids réel des frais annuels.</span>
+              </a>
+              <a href="per-economie-impot-2026.html" class="guide-mini-card">
+                <span class="guide-tag">Retraite</span>
+                <strong>PER : économie &amp; pièges</strong>
+                <span>Rentabilité réelle selon votre écart de TMI.</span>
+              </a>
+              <a href="methodologie-mentions-legales.html" class="guide-mini-card">
+                <span class="guide-tag">Transparence</span>
+                <strong>Méthodologie &amp; formules</strong>
+                <span>Toutes les équations fiscales LFSS 2026 détaillées.</span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ONGLET 2 : ARBITRAGE DIVIDENDES / PLUS-VALUES 2026 ==================== -->
+    <section id="tab-arbitrage" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-arbitrage" hidden>
+      <div class="page-intro">
+        <div>
+          <h1>Arbitrage Dividendes &amp; Plus-values 2026 : Flat Tax 31,4 % vs Barème</h1>
+          <p class="subtitle">
+            Déterminez immédiatement si vous devez cocher la <strong>case 2OP</strong> sur votre déclaration de revenus 2042 selon votre TMI et vos gains.
+          </p>
+        </div>
+      </div>
+
+      <div class="arbitrage-layout">
+        <!-- Colonne gauche : Saisie des revenus 2026 -->
+        <div class="card arbitrage-inputs">
+          <div class="panel-header">
+            <h2>Vos revenus mobiliers 2026</h2>
+          </div>
+
+          <div class="field-group">
+            <label class="block-label" for="arb-dividends">Dividendes bruts (actions / ETF distribuants)</label>
+            <div class="input-large-wrap">
+              <input type="number" id="arb-dividends" min="0" max="10000000" step="100" value="5000" />
+              <span class="unit">€</span>
+            </div>
+            <p class="field-help">Bénéficient de l'abattement de 40 % et de 6,8 % de CSG déductible au barème.</p>
+          </div>
+
+          <div class="field-group">
+            <label class="block-label" for="arb-pv-cto">Plus-values mobilières (CTO : actions, ETF)</label>
+            <div class="input-large-wrap">
+              <input type="number" id="arb-pv-cto" min="0" max="10000000" step="100" value="3000" />
+              <span class="unit">€</span>
+            </div>
+            <p class="field-help">Soumises à la même option globale 2OP (CSG déductible 6,8 %, sans abattement 40 %).</p>
+          </div>
+
+          <div class="field-group">
+            <label class="block-label" for="arb-crypto">Plus-values Crypto-actifs <span class="label-hint">(optionnel)</span></label>
+            <div class="input-large-wrap">
+              <input type="number" id="arb-crypto" min="0" max="10000000" step="100" value="0" />
+              <span class="unit">€</span>
+            </div>
+            <p class="field-help">PFU 31,4 % ou option barème dédiée (case 3CN, sans abattement 40 % ni CSG déductible).</p>
+          </div>
+
+          <hr class="field-divider" />
+
+          <div class="field-group">
+            <label class="block-label">Votre Tranche Marginale d'Imposition (TMI)</label>
+            <div class="pill-selector" id="ctrl-arb-tmi">
+              <button type="button" class="pill-btn" data-value="0">0 %</button>
+              <button type="button" class="pill-btn active" data-value="0.11">11 %</button>
+              <button type="button" class="pill-btn" data-value="0.30">30 %</button>
+              <button type="button" class="pill-btn" data-value="0.41">41 %</button>
+              <button type="button" class="pill-btn" data-value="0.45">45 %</button>
+            </div>
+          </div>
+
+          <div class="info-callout">
+            <strong>Rappel déclaratif 2026 :</strong> Cocher la case <code>2OP</code> s'applique de manière globale à l'ensemble de vos dividendes et plus-values mobilières (CTO) de l'année.
+            <a href="flat-tax-bareme-2026.html" style="display:inline-block;margin-top:6px;color:#1D4ED8;font-weight:600;">Lire le guide complet Flat Tax 31,4 % vs Barème →</a>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Verdict immédiat et décomposition -->
+        <div class="arbitrage-results">
+          <!-- Verdict case 2OP -->
+          <div class="verdict-card card" id="arb-verdict-card"></div>
+
+          <!-- Verdict Crypto (affiché uniquement si crypto > 0) -->
+          <div class="card crypto-verdict-card" id="arb-crypto-card" hidden></div>
+
+          <!-- Comparaison détaillée côte à côte -->
+          <div class="arb-compare-grid" id="arb-compare-grid"></div>
+
+          <!-- Tableau de référence des taux effectifs 2026 par TMI -->
+          <div class="card">
+            <div class="chart-card-header">
+              <div>
+                <h3>Barème de référence 2026 : taux effectif global par TMI</h3>
+                <p class="chart-subtitle">Prélèvements sociaux inclus (18,6 %) et impact de la CSG déductible (6,8 %) intégré.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="arb-matrix-table">
+                <thead>
+                  <tr>
+                    <th>TMI</th>
+                    <th class="num">PFU (défaut)</th>
+                    <th class="num">Dividendes (2OP)</th>
+                    <th class="num">Plus-values CTO (2OP)</th>
+                    <th class="num">Crypto (3CN)</th>
+                    <th>Option conseillée</th>
+                  </tr>
+                </thead>
+                <tbody id="arb-matrix-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODALE FREEMIUM (APERÇU PAGES 2 & 3 + ACCÈS BÊTA / PDF) ==================== -->
+  <div class="modal-backdrop" id="export-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog modal-dialog-wide">
+      <button type="button" class="modal-close" id="btn-close-modal" aria-label="Fermer la fenêtre">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-header-bar">
+        <span class="modal-pill">Rapport PDF 3 pages · Généré côté navigateur · LFSS 2026</span>
+        <h2 id="modal-title">Rapport d'optimisation PDF &amp; tableau annuel détaillé</h2>
+        <p class="modal-subtitle" id="modal-dynamic-summary">
+          Généré avec vos paramètres actuels (horizon 15 ans, capital initial 20 000 €).
+        </p>
+      </div>
+
+      <!-- Zone de prévisualisation : Page 1 nette + Pages 2 & 3 floutées -->
+      <div class="preview-shell">
+        <div class="preview-visible-top" id="modal-preview-kpis">
+          <!-- Page 1 KPIs injectés dynamiquement -->
+        </div>
+
+        <div class="preview-blurred-area">
+          <!-- Aperçu flouté des pages 2 et 3 -->
+          <div class="blurred-pages-grid" aria-hidden="true" id="modal-blurred-preview">
+            <!-- Injecté dynamiquement par app.js -->
+          </div>
+
+          <!-- Panneau de déblocage (Paiement 9 € + Accès bêta gratuit) -->
+          <div class="paywall-overlay" id="paywall-overlay">
+            <div class="paywall-card">
+              <div class="paywall-price-row">
+                <div>
+                  <span class="paywall-kicker">Pages 2 &amp; 3 verrouillées · Paiement unique</span>
+                  <h3>Débloquez votre rapport complet (3 pages)</h3>
+                </div>
+                <div class="paywall-price">9 €<span>TTC</span></div>
+              </div>
+
+              <ul class="paywall-features">
+                <li><strong>Page 1 :</strong> Synthèse exécutive et récapitulatif complet de vos paramètres</li>
+                <li><strong>Page 2 :</strong> Tableau comparatif annuel complet (An 1 à An <span id="modal-horizon-span">15</span>) pour les 4 enveloppes</li>
+                <li><strong>Page 3 :</strong> Détail du calcul fiscal 2026 (PS 18,6 % / AV 17,2 %, abattements, TMI) &amp; plan d'action</li>
+              </ul>
+
+              <button type="button" class="btn btn-primary btn-block btn-lg" id="btn-checkout">
+                <span>Débloquer le rapport complet PDF (9 €)</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+
+              <div class="checkout-feedback" id="checkout-feedback" hidden></div>
+
+              <!-- Séparateur + Formulaire Accès Bêta Gratuit -->
+              <div class="paywall-or"><span>ou en avant-première</span></div>
+
+              <form class="beta-form" id="beta-access-form" novalidate>
+                <label for="input-beta-email" class="beta-label">Recevoir un accès bêta gratuit</label>
+                <div class="beta-input-row">
+                  <input type="email" id="input-beta-email" placeholder="votre@email.fr" required autocomplete="email" />
+                  <button type="submit" class="btn btn-outline">Recevoir un accès bêta gratuit</button>
+                </div>
+                <p class="beta-note">Débloque immédiatement la génération PDF (3 pages) dans votre navigateur pendant la phase bêta. Zéro spam.</p>
+                <div class="beta-error" id="beta-error" hidden></div>
+              </form>
+
+              <!-- État débloqué (après soumission e-mail bêta ou retour paiement ?unlocked=1) -->
+              <div class="unlocked-box" id="pdf-unlocked-box" hidden>
+                <div class="unlocked-badge">✓ Accès rapport complet débloqué</div>
+                <p class="unlocked-text" id="pdf-unlocked-text">
+                  Votre rapport PDF personnalisé (3 pages A4) est prêt. Cliquez ci-dessous puis choisissez <strong>« Enregistrer au format PDF »</strong>.
+                </p>
+                <button type="button" class="btn btn-success btn-block btn-lg" id="btn-download-pdf">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>Télécharger / Imprimer mon rapport PDF (3 pages)</span>
+                </button>
+              </div>
+
+              <div class="paywall-trust">
+                <span>Prêt pour Stripe / Lemon Squeezy · Génération 100 % locale (0 donnée bancaire transmise)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conteneur dédié à la génération PDF (@media print uniquement) -->
+  <div id="print-report" class="print-only" aria-hidden="true"></div>
+
+  <!-- Pied de page commun à toutes les pages -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>Arbitrage Fiscal 2026</strong> — Outil indépendant de simulation patrimoniale à jour de la LFSS 2026.
+        </div>
+        <nav class="footer-links" aria-label="Pages du site">
+          <a href="index.html">Simulateur</a>
+          <a href="flat-tax-bareme-2026.html">Flat Tax 31,4 % vs Barème</a>
+          <a href="pea-vs-assurance-vie-2026.html">PEA vs Assurance-Vie</a>
+          <a href="per-economie-impot-2026.html">PER : économie &amp; pièges</a>
+          <a href="methodologie-mentions-legales.html">Méthodologie &amp; Mentions légales</a>
+        </nav>
+      </div>
+      <p class="legal-notice">
+        <strong>Mention légale :</strong> Cet outil propose une simulation indicative et pédagogique à jour des dispositions fiscales françaises issues de la <strong>LFSS 2026</strong> (prélèvements sociaux à 18,6 % sur les revenus mobiliers, PEA, CTO, PER et crypto-actifs portant le PFU à 31,4 % ; maintien des prélèvements sociaux à 17,2 % sur l'Assurance-Vie). Les calculs reposent sur des hypothèses constantes de rendement, de fiscalité et de TMI, hors CEHR, IFI et plafonds individuels PER, et ne constituent pas un conseil fiscal ou financier personnalisé.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/fiscalEngine.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/pdfReport.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

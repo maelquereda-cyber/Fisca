@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEA vs Assurance-Vie en 2026 : PS 18,6 % vs 17,2 % &amp; Impact des Frais</title>
+  <meta name="description" content="Duel fiscal 2026 entre PEA (exonération IR après 5 ans, 18,6 % PS) et Assurance-Vie (17,2 % PS conservés, abattement après 8 ans) : comparez le poids réel des frais de gestion annuels sur 15 ans." />
+  <link rel="canonical" href="https://arbitrage-fiscal-2026.fr/pea-vs-assurance-vie-2026.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Arbitrage Fiscal 2026 — Accueil">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect width="24" height="24" rx="6" fill="#0F172A" />
+            <path d="M6.5 16.5L10.5 11.5L13.5 14L17.5 8.5" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="17.5" cy="8.5" r="1.5" fill="#34D399" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Arbitrage Fiscal 2026</span>
+          <span class="brand-badge">LFSS 2026</span>
+        </div>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigation du site">
+        <a href="index.html" class="site-nav-link">Simulateur</a>
+        <a href="flat-tax-bareme-2026.html" class="site-nav-link">Flat Tax vs Barème</a>
+        <a href="pea-vs-assurance-vie-2026.html" class="site-nav-link active" aria-current="page">PEA vs Assurance-Vie</a>
+        <a href="per-economie-impot-2026.html" class="site-nav-link">PER &amp; TMI</a>
+        <a href="methodologie-mentions-legales.html" class="site-nav-link">Méthodologie</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="index.html?capital=30000&amp;monthly=500&amp;horizon=15&amp;return=7&amp;fees=0.6&amp;situation=celibataire&amp;scenario=Duel+PEA+vs+Assurance-Vie+15+ans" class="btn btn-primary btn-sm">Lancer le simulateur</a>
+        <button type="button" class="mobile-nav-toggle" id="btn-mobile-nav" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <article class="article-shell">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="index.html">Simulateur</a>
+        <span>/</span>
+        <span>PEA vs Assurance-Vie en 2026</span>
+      </nav>
+
+      <header class="article-hero">
+        <span class="article-kicker">Duel patrimonial · LFSS 2026</span>
+        <h1>PEA vs Assurance-Vie en 2026 : 18,6 % de PS face à 17,2 %, qui gagne vraiment ?</h1>
+        <p class="article-lead">
+          La LFSS 2026 crée un écart inédit entre les deux enveloppes préférées des Français : le <strong>PEA passe à 18,6 %</strong> de prélèvements sociaux tandis que l'<strong>Assurance-Vie conserve 17,2 %</strong>. Pourtant, dès qu'on intègre les <strong>frais de gestion annuels sur unités de compte</strong>, le résultat chiffré peut surprendre.
+        </p>
+        <div class="article-cta-row">
+          <a href="index.html?capital=30000&amp;monthly=500&amp;horizon=15&amp;return=7&amp;fees=0.6&amp;situation=celibataire&amp;scenario=Duel+PEA+vs+AV+en+ligne+%280%2C6+%25+frais%29" class="btn btn-primary">
+            Simuler ce duel (AV en ligne 0,6 %) →
+          </a>
+          <a href="index.html?capital=30000&amp;monthly=500&amp;horizon=15&amp;return=7&amp;fees=1.0&amp;situation=celibataire&amp;scenario=Duel+PEA+vs+AV+banque+trad.+%281%2C0+%25+frais%29" class="btn btn-outline">
+            Comparer face à une AV bancaire (1,0 %)
+          </a>
+        </div>
+      </header>
+
+      <section class="article-section">
+        <h2>1. Règles fiscales comparées en 2026 (après 5 ans vs après 8 ans)</h2>
+        <div class="duel-grid">
+          <div class="duel-card highlight-pea">
+            <h3>PEA (plafond 150 000 €)</h3>
+            <ul class="article-list">
+              <li><strong>Avant 5 ans :</strong> PFU 2026 à <strong>31,4 %</strong> (12,8 % IR + 18,6 % PS).</li>
+              <li><strong>Après 5 ans :</strong> <strong>0 % d'IR</strong> + <strong>18,6 % de PS</strong> uniquement sur les gains.</li>
+              <li><strong>Frais d'enveloppe :</strong> <strong>0 % par an</strong> chez les courtiers en ligne.</li>
+              <li><strong>Limite :</strong> 150 000 € de versements par personne (300 000 € pour un couple avec 2 PEA).</li>
+            </ul>
+          </div>
+          <div class="duel-card highlight-av">
+            <h3>Assurance-Vie (post-27/09/2017)</h3>
+            <ul class="article-list">
+              <li><strong>Avant 8 ans :</strong> <strong>30,0 %</strong> (12,8 % IR + 17,2 % PS conservés).</li>
+              <li><strong>Après 8 ans :</strong> abattement annuel de <strong>4 600 €</strong> (célibataire) ou <strong>9 200 €</strong> (couple), puis <strong>7,5 % d'IR</strong> jusqu'à 150 000 € de primes (24,7 % avec PS) et 12,8 % au-delà (30 % avec PS).</li>
+              <li><strong>Frais de gestion UC :</strong> <strong>0,5 % à 0,8 %/an</strong> en ligne, souvent <strong>1,0 %/an</strong> en banque traditionnelle.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="article-section">
+        <h2>2. Simulation chiffrée sur 15 ans : le poids décisif des frais de gestion</h2>
+        <p>
+          Prenons un épargnant célibataire qui investit <strong>30 000 € au départ + 500 €/mois pendant 15 ans</strong> (soit <strong>120 000 € versés</strong>) avec un rendement brut de <strong>7,0 % par an</strong>, puis réalise un rachat total à l'année 15 :
+        </p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Enveloppe</th>
+                <th class="num">Frais UC / an</th>
+                <th class="num">Impact cumulé frais</th>
+                <th class="num">Impôts 2026</th>
+                <th class="num">Capital net encaissé</th>
+                <th class="num">Écart vs PEA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight">
+                <td><strong>PEA (après 5 ans)</strong></td>
+                <td class="num">0,00 %</td>
+                <td class="num">0 €</td>
+                <td class="num">22 172 €</td>
+                <td class="num"><strong>217 031 €</strong></td>
+                <td class="num">Référence</td>
+              </tr>
+              <tr>
+                <td><strong>Assurance-Vie en ligne</strong></td>
+                <td class="num">0,60 %</td>
+                <td class="num" style="color:#B45309;font-weight:600;">15 156 €</td>
+                <td class="num">25 355 €</td>
+                <td class="num"><strong>198 693 €</strong></td>
+                <td class="num" style="color:#B91C1C;">-18 338 €</td>
+              </tr>
+              <tr>
+                <td><strong>Assurance-Vie banque trad.</strong></td>
+                <td class="num">1,00 %</td>
+                <td class="num" style="color:#B45309;font-weight:600;">24 679 €</td>
+                <td class="num">23 002 €</td>
+                <td class="num"><strong>191 522 €</strong></td>
+                <td class="num" style="color:#B91C1C;">-25 509 €</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Pourquoi le PEA garde-t-il largement l'avantage ?</strong> En Assurance-Vie, les frais de gestion annuels sont prélevés <em>chaque année sur la totalité de l'encours</em> (capital + gains), ce qui freine les intérêts composés. À 0,60 % par an sur 15 ans, les frais amputent déjà le capital de <strong>15 156 €</strong> (et <strong>24 679 €</strong> à 1,0 %/an) — un écart largement supérieur aux 1,4 point d'avantage sur les prélèvements sociaux (17,2 % vs 18,6 %).
+        </p>
+      </section>
+
+      <section class="article-section">
+        <h2>3. Quand l'Assurance-Vie reprend-elle tout son intérêt en 2026 ?</h2>
+        <ul class="article-list">
+          <li><strong>Une fois le plafond PEA de 150 000 € atteint :</strong> plutôt que d'investir l'excédent sur un CTO taxé à 31,4 %, une bonne Assurance-Vie en ligne (0,5 % de frais UC) devient très compétitive après 8 ans.</li>
+          <li><strong>En cas de rachats fractionnés :</strong> en retirant chaque année sous le plafond d'abattement (4 600 € ou 9 200 € de gains par an), vous payez <strong>0 % d'IR et 17,2 % de PS</strong> — soit moins de fiscalité à la sortie que le PEA (18,6 % PS) !</li>
+          <li><strong>Pour la transmission et les supports diversifiés :</strong> abattement successoral de 152 500 € par bénéficiaire (versements avant 70 ans), accès au fonds en euros et aux SCPI.</li>
+        </ul>
+      </section>
+
+      <div class="cta-box">
+        <div>
+          <h2>Testez votre propre duel PEA vs Assurance-Vie</h2>
+          <p>Faites varier les frais de gestion (0,5 % à 1 %), l'horizon et votre situation (célibataire ou couple) dans le simulateur.</p>
+        </div>
+        <div class="cta-box-actions">
+          <a href="index.html?capital=30000&amp;monthly=500&amp;horizon=15&amp;return=7&amp;fees=0.6&amp;situation=celibataire&amp;scenario=PEA+vs+AV+en+ligne+%280%2C6+%25%29" class="btn btn-white">
+            Charger ce scénario (0,6 % frais) →
+          </a>
+          <a href="index.html?capital=180000&amp;monthly=500&amp;horizon=15&amp;return=7&amp;fees=0.5&amp;situation=couple&amp;scenario=Couple+avec+plafond+PEA+d%C3%A9pass%C3%A9" class="btn btn-ghost-light">
+            Tester au-delà de 150 000 € (Couple)
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>Arbitrage Fiscal 2026</strong> — Outil indépendant de simulation patrimoniale à jour de la LFSS 2026.
+        </div>
+        <nav class="footer-links" aria-label="Pages du site">
+          <a href="index.html">Simulateur</a>
+          <a href="flat-tax-bareme-2026.html">Flat Tax 31,4 % vs Barème</a>
+          <a href="pea-vs-assurance-vie-2026.html">PEA vs Assurance-Vie</a>
+          <a href="per-economie-impot-2026.html">PER : économie &amp; pièges</a>
+          <a href="methodologie-mentions-legales.html">Méthodologie &amp; Mentions légales</a>
+        </nav>
+      </div>
+      <p class="legal-notice">
+        <strong>Mention légale :</strong> Contenu informatif et simulation indicative à jour des taux de la <strong>LFSS 2026</strong> (prélèvements sociaux à 18,6 % sur CTO, PEA, PER et crypto portant le PFU à 31,4 % ; maintien à 17,2 % sur l'Assurance-Vie). Ne constitue pas un conseil fiscal ou financier personnalisé.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/nav.js"></script>
+</body>
+</html>
