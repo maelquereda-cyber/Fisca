@@ -14,7 +14,7 @@
     provider: 'Stripe / Lemon Squeezy',
     priceEur: 9,
     checkoutUrl: '',
-    betaEndpoint: ''
+    betaEndpoint: 'https://formspree.io/f/xwlbezlq'
   };
 
   const STORAGE_BETA_KEY = 'af2026_beta_email';
@@ -682,15 +682,19 @@
       window.localStorage.setItem(STORAGE_BETA_KEY, email);
     } catch (err) { /* ignore */ }
 
-    // Envoi asynchrone optionnel vers Formspree / Tally / Brevo si configuré
+    // Envoi asynchrone vers Formspree si configuré
     if (PAYMENT_CONFIG.betaEndpoint && PAYMENT_CONFIG.betaEndpoint.trim().startsWith('http')) {
       fetch(PAYMENT_CONFIG.betaEndpoint.trim(), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
           email,
+          _subject: 'Nouvel inscrit bêta — Arbitrage Fiscal 2026',
           source: 'arbitrage-fiscal-2026-beta',
+          capitalInitial: state.capitalInitial,
+          versementMensuel: state.versementMensuel,
           horizon: state.horizon,
+          tmiActuelle: Math.round(state.tmiActuelle * 100) + ' %',
           winner: lastSimResult ? lastSimResult.winner.name : ''
         })
       }).catch(function () { /* non bloquant */ });
