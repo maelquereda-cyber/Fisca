@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://arbitrage-fiscal-2026.fr/sitemap.xml
+Sitemap: https://fisca-ashy.vercel.app/sitemap.xml
